@@ -1,0 +1,51 @@
+{
+"name": "lumintu-suite",
+"version": "0.1.0",
+"private": true,
+"scripts": {
+"dev": "next dev",
+"build": "next build",
+"start": "next start",
+"lint": "eslint",
+"worker:email": "tsx workers/email.worker.ts",
+"worker:order": "tsx workers/order.worker.ts",
+"worker:affiliate": "tsx workers/affiliate.worker.ts",
+"worker:analytics": "tsx workers/analytics.worker.ts",
+"worker:download": "tsx workers/download.worker.ts",
+"worker:scheduler": "tsx workers/scheduler.worker.ts",
+"worker:backup": "tsx workers/backup.worker.ts",
+"backup": "tsx scripts/backup.ts",
+"workers": "npm run worker:email"
+},
+"dependencies": {
+"@aws-sdk/client-s3": "^3.1068.0",
+"@aws-sdk/s3-request-presigner": "^3.1068.0",
+"bcryptjs": "^3.0.3",
+"better-sqlite3": "^12.10.0",
+"bullmq": "^5.78.1",
+"ioredis": "^5.11.1",
+"jsonwebtoken": "^9.0.3",
+"lucide-react": "^1.18.0",
+"midtrans-client": "^1.4.3",
+"next": "16.2.9",
+"nodemailer": "^7.0.13",
+"pg": "^8.21.0",
+"react": "19.2.4",
+"react-dom": "19.2.4"
+},
+"devDependencies": {
+"@tailwindcss/postcss": "^4",
+"@types/better-sqlite3": "^7.6.13",
+"@types/jsonwebtoken": "^9.0.10",
+"@types/node": "^20",
+"@types/nodemailer": "^7.0.12",
+"@types/pg": "^8.20.0",
+"@types/react": "^19",
+"@types/react-dom": "^19",
+"eslint": "^9",
+"eslint-config-next": "16.2.9",
+"tailwindcss": "^4",
+"tsx": "^4.22.4",
+"typescript": "^5"
+}
+}

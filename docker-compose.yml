@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+app:
+build: .
+container_name: lumintu-app
+
+```
+restart: unless-stopped
+
+ports:
+  - "3000:3000"
+
+env_file:
+  - .env.local
+
+depends_on:
+  - redis
+
+volumes:
+  - ./backups:/app/backups
+```
+
+redis:
+image: redis:7-alpine
+
+```
+container_name: lumintu-redis
+
+restart: unless-stopped
+
+ports:
+  - "6379:6379"
+
+command: redis-server --appendonly yes
+
+volumes:
+  - redis_data:/data
+```
+
+volumes:
+redis_data:
